@@ -281,14 +281,17 @@ step_agent_skills() {
   fi
 
   local failures=0
-  local repo skills skill
-  local args
-  while read -r repo skills; do
+  local repo skills
+  local skill_list args skill
+  # `|| [ -n "$repo" ]` keeps a final line that has no trailing newline
+  while read -r repo skills || [ -n "$repo" ]; do
     [ -z "$repo" ] && continue
     case "$repo" in \#*) continue ;; esac
 
+    # read -a splits without glob expansion, so "*" stays literal
+    read -r -a skill_list <<<"$skills"
     args=()
-    for skill in $skills; do
+    for skill in "${skill_list[@]}"; do
       args+=(-s "$skill")
     done
 
