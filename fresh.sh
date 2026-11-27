@@ -139,16 +139,6 @@ step_htop() {
   safe_symlink "$DOTFILES/config/htop/htoprc" "$HOME/.config/htop/htoprc"
 }
 
-step_copilot_config() {
-  mkdir -p "$HOME/.copilot"
-  # Copilot CLI rewrites settings.json in place (replacing any symlink), so seed a copy instead
-  if [ -e "$HOME/.copilot/settings.json" ]; then
-    print_status "Copilot CLI settings.json already exists"
-  else
-    cp "$DOTFILES/config/copilot/settings.json" "$HOME/.copilot/settings.json" || return 1
-  fi
-}
-
 
 step_playwright_cli_config() {
   local source="$DOTFILES/config/playwright/cli.config.json"
@@ -405,7 +395,6 @@ run_step "Global gitignore" step_gitignore
 run_step "npm config symlink" step_npmrc
 run_step "Yarn config symlink" step_yarnrc
 run_step "htop config symlink" step_htop
-run_step "Copilot CLI config" step_copilot_config
 run_step "Playwright CLI config symlink" step_playwright_cli_config
 run_step "gh extensions" step_gh_extensions
 run_step "Homebrew update" step_brew_update

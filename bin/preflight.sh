@@ -45,7 +45,6 @@ preflight() {
     "config/npmrc"
     "config/yarnrc.yml"
     "config/htop/htoprc"
-    "config/copilot/settings.json"
     "config/playwright/cli.config.json"
     "config/gh/extensions.txt"
     "config/skills.txt"
