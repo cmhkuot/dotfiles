@@ -162,3 +162,80 @@ clean_ds_store() {
 dir_size() {
   du -sh "${1:-.}"
 }
+
+# Install agent skills globally for Copilot and record them in config/skills.txt
+# Paste a command from skills.sh after the function name, e.g.
+#   skill_add npx skills add https://github.com/vercel-labs/skills --skill find-skills
+#   skill_add owner/repo@skill
+skill_add() {
+  local manifest="$DOTFILES/config/skills.txt"
+  local repo="" mode="" arg s
+  local -a skills args added
+
+  [[ "$1" == npx ]] && shift
+  [[ "$1" == skills ]] && shift
+  [[ "$1" == (add|a) ]] && shift
+
+  for arg in "$@"; do
+    case "$arg" in
+      --skill=*) skills+=("${arg#--skill=}"); mode="" ;;
+      --skill|-s) mode=skill ;;
+      # Flags whose values we drop: scope/agent are always -g and github-copilot
+      --agent|-a) mode=ignore ;;
+      -*) mode="" ;;
+      *)
+        if [[ "$mode" == skill ]]; then
+          skills+=("$arg")
+        elif [[ "$mode" != ignore && -z "$repo" ]]; then
+          repo="$arg"
+        fi
+        ;;
+    esac
+  done
+
+  repo=${repo#http*://}
+  repo=${repo#github.com/}
+  repo=${repo%/}
+  repo=${repo%.git}
+  if [[ "$repo" == *@* ]]; then
+    skills+=("${repo#*@}")
+    repo=${repo%%@*}
+  fi
+
+  if [[ ! "$repo" =~ '^[^/]+/[^/]+$' ]] || (( ${#skills} == 0 )); then
+    echo "Usage: skill_add [npx skills add] <owner/repo|github-url> --skill <name>... | <owner/repo@name>"
+    return 1
+  fi
+
+  for s in "${skills[@]}"; do args+=(-s "$s"); done
+  npx -y skills add "$repo" -g -a github-copilot "${args[@]}" -y </dev/null || return 1
+
+  # npx skills silently skips unknown names, so only record what actually landed
+  for s in "${skills[@]}"; do
+    if [[ -f "$HOME/.agents/skills/$s/SKILL.md" ]]; then
+      added+=("$s")
+    else
+      echo "Warning: skill '$s' not found in $repo, not recorded"
+    fi
+  done
+  (( ${#added} )) || return 1
+
+  local -a lines words
+  local i found=false
+  lines=("${(@f)$(<"$manifest")}")
+  for i in {1..${#lines}}; do
+    words=(${=lines[i]})
+    if [[ "${words[1]}" == "$repo" ]]; then
+      for s in "${added[@]}"; do
+        (( ${words[(Ie)$s]} )) || words+=("$s")
+      done
+      lines[i]="${words[*]}"
+      found=true
+      break
+    fi
+  done
+  $found || lines+=("$repo ${added[*]}")
+  print -rl -- "${lines[@]}" >"$manifest"
+
+  echo "Recorded in config/skills.txt: $repo ${added[*]}"
+}
