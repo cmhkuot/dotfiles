@@ -14,9 +14,7 @@
     }
   },
   "enabledPlugins": {
-    "computer-use": true,
-    "superpowers@superpowers-dev": true,
-    "ponytail@ponytail": true
+    "computer-use": true
   },
   "model": "auto"
 }

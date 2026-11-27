@@ -150,25 +150,6 @@ step_copilot_config() {
   safe_symlink "$DOTFILES/config/copilot/permissions-config.json" "$HOME/.copilot/permissions-config.json"
 }
 
-step_copilot_plugins() {
-  if ! command -v copilot >/dev/null 2>&1; then
-    print_warning "copilot not found, skipping Copilot CLI plugins"
-    return
-  fi
-
-  local installed failures=0 plugin
-  installed=$(copilot plugin list 2>/dev/null)
-  # Plugins are the "name@marketplace" keys of enabledPlugins; bare keys are built-ins
-  for plugin in $(python3 -c 'import json,sys; print("\n".join(k for k in json.load(open(sys.argv[1])).get("enabledPlugins", {}) if "@" in k))' "$DOTFILES/config/copilot/settings.json"); do
-    if grep -qF "$plugin" <<<"$installed"; then
-      print_status "Copilot plugin $plugin already installed"
-    else
-      copilot plugin install "$plugin" </dev/null || { print_warning "Failed to install Copilot plugin $plugin"; failures=$((failures + 1)); }
-    fi
-  done
-
-  [ "$failures" -eq 0 ]
-}
 
 step_playwright_cli_config() {
   local source="$DOTFILES/config/playwright/cli.config.json"
@@ -434,7 +415,6 @@ run_step "Brewfile + pyenv" step_brewfile
 run_step "NVM default packages" step_nvm_default_packages
 run_step "Node.js via NVM" step_node_nvm
 run_step "Agent skills" step_agent_skills
-run_step "Copilot CLI plugins" step_copilot_plugins
 run_step "Ghostty config symlink" step_ghostty
 run_step "Topgrade config symlink" step_topgrade
 run_step "Ollama + Open WebUI" step_open_webui
