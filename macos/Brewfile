@@ -107,8 +107,6 @@ brew "python-tk@3.13"
 brew "python@3.12"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# CLI proxy to minimize LLM token consumption
-brew "rtk"
 # Static http server anywhere you need one
 brew "serve"
 # Autoformat shell script source code
