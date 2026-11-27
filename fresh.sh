@@ -147,7 +147,6 @@ step_copilot_config() {
   else
     cp "$DOTFILES/config/copilot/settings.json" "$HOME/.copilot/settings.json" || return 1
   fi
-  safe_symlink "$DOTFILES/config/copilot/permissions-config.json" "$HOME/.copilot/permissions-config.json"
 }
 
 
