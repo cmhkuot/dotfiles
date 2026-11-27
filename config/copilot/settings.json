@@ -1,21 +1,22 @@
 {
   "extraKnownMarketplaces": {
-    "ponytail": {
+    "superpowers-dev": {
       "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
+        "source": "git",
+        "url": "https://github.com/obra/superpowers"
       }
     },
-    "superpowers-marketplace": {
+    "ponytail": {
       "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
+        "source": "git",
+        "url": "https://github.com/dietrichgebert/ponytail"
       }
     }
   },
   "enabledPlugins": {
-    "ponytail@ponytail": true,
-    "superpowers@superpowers-marketplace": true
+    "computer-use": true,
+    "superpowers@superpowers-dev": true,
+    "ponytail@ponytail": true
   },
   "model": "auto"
 }

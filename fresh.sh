@@ -141,8 +141,33 @@ step_htop() {
 
 step_copilot_config() {
   mkdir -p "$HOME/.copilot"
-  safe_symlink "$DOTFILES/config/copilot/settings.json" "$HOME/.copilot/settings.json"
+  # Copilot CLI rewrites settings.json in place (replacing any symlink), so seed a copy instead
+  if [ -e "$HOME/.copilot/settings.json" ]; then
+    print_status "Copilot CLI settings.json already exists"
+  else
+    cp "$DOTFILES/config/copilot/settings.json" "$HOME/.copilot/settings.json" || return 1
+  fi
   safe_symlink "$DOTFILES/config/copilot/permissions-config.json" "$HOME/.copilot/permissions-config.json"
+}
+
+step_copilot_plugins() {
+  if ! command -v copilot >/dev/null 2>&1; then
+    print_warning "copilot not found, skipping Copilot CLI plugins"
+    return
+  fi
+
+  local installed failures=0 plugin
+  installed=$(copilot plugin list 2>/dev/null)
+  # Plugins are the "name@marketplace" keys of enabledPlugins; bare keys are built-ins
+  for plugin in $(python3 -c 'import json,sys; print("\n".join(k for k in json.load(open(sys.argv[1])).get("enabledPlugins", {}) if "@" in k))' "$DOTFILES/config/copilot/settings.json"); do
+    if grep -qF "$plugin" <<<"$installed"; then
+      print_status "Copilot plugin $plugin already installed"
+    else
+      copilot plugin install "$plugin" </dev/null || { print_warning "Failed to install Copilot plugin $plugin"; failures=$((failures + 1)); }
+    fi
+  done
+
+  [ "$failures" -eq 0 ]
 }
 
 step_playwright_cli_config() {
@@ -400,7 +425,7 @@ run_step "Global gitignore" step_gitignore
 run_step "npm config symlink" step_npmrc
 run_step "Yarn config symlink" step_yarnrc
 run_step "htop config symlink" step_htop
-run_step "Copilot CLI config symlink" step_copilot_config
+run_step "Copilot CLI config" step_copilot_config
 run_step "Playwright CLI config symlink" step_playwright_cli_config
 run_step "gh extensions" step_gh_extensions
 run_step "Homebrew update" step_brew_update
@@ -409,6 +434,7 @@ run_step "Brewfile + pyenv" step_brewfile
 run_step "NVM default packages" step_nvm_default_packages
 run_step "Node.js via NVM" step_node_nvm
 run_step "Agent skills" step_agent_skills
+run_step "Copilot CLI plugins" step_copilot_plugins
 run_step "Ghostty config symlink" step_ghostty
 run_step "Topgrade config symlink" step_topgrade
 run_step "Ollama + Open WebUI" step_open_webui
