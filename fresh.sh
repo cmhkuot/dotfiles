@@ -419,6 +419,7 @@ run_step "Topgrade config symlink" step_topgrade
 run_step "Ollama + Open WebUI" step_open_webui
 run_step "macOS defaults" step_macos_defaults
 
+NEXT_STEPS+=("Install the superpowers and ponytail agent plugins in VS Code (marketplaces come via Settings Sync)")
 NEXT_STEPS+=("Restart your terminal to apply all changes")
 
 echo
