@@ -3,5 +3,5 @@
 # Updated by topgrade's `skills` step (`npx skills update --global`)
 nuxt/ui nuxt-ui
 microsoft/playwright-cli playwright-cli
-cloudflare/skills cloudflare agents-sdk durable-objects sandbox-sdk workers-best-practices wrangler web-perf cloudflare-email-service
+cloudflare/skills cloudflare agents-sdk durable-objects sandbox-stable workers-best-practices wrangler web-perf cloudflare-email-service
 antfu/skills vue nuxt pinia nitro
