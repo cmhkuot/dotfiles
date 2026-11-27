@@ -49,6 +49,7 @@ preflight() {
     "config/copilot/permissions-config.json"
     "config/playwright/cli.config.json"
     "config/gh/extensions.txt"
+    "config/skills.txt"
     "shell/.zshrc"
   )
   local missing_files=()

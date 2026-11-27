@@ -268,6 +268,37 @@ step_node_nvm() {
   fi
 }
 
+step_agent_skills() {
+  if ! command -v npx >/dev/null 2>&1; then
+    print_warning "npx not found, skipping agent skills install"
+    return
+  fi
+
+  local skills_file="$DOTFILES/config/skills.txt"
+  if [ ! -f "$skills_file" ]; then
+    print_warning "config/skills.txt not found"
+    return
+  fi
+
+  local failures=0
+  local repo skills skill
+  local args
+  while read -r repo skills; do
+    [ -z "$repo" ] && continue
+    case "$repo" in \#*) continue ;; esac
+
+    args=()
+    for skill in $skills; do
+      args+=(-s "$skill")
+    done
+
+    npx -y skills add "$repo" -g -a github-copilot "${args[@]}" -y </dev/null ||
+      { print_warning "Failed to install skills from $repo"; failures=$((failures + 1)); }
+  done <"$skills_file"
+
+  [ "$failures" -eq 0 ]
+}
+
 step_ghostty() {
   local ghostty_source="$DOTFILES/config/ghostty/config"
   local ghostty_target="$HOME/Library/Application Support/com.mitchellh.ghostty/config"
@@ -374,6 +405,7 @@ run_step "Dev directory" step_dev_dir
 run_step "Brewfile + pyenv" step_brewfile
 run_step "NVM default packages" step_nvm_default_packages
 run_step "Node.js via NVM" step_node_nvm
+run_step "Agent skills" step_agent_skills
 run_step "Ghostty config symlink" step_ghostty
 run_step "Topgrade config symlink" step_topgrade
 run_step "Ollama + Open WebUI" step_open_webui
