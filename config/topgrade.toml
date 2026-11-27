@@ -30,7 +30,8 @@ disable = [
   "node",
   "yarn",
   "pnpm",
-  "skills",
+  # Skills are installed by `npx skills` (config/skills.txt), not `gh skill`
+  "github_cli_skills",
   "vscode",
 ]
 
