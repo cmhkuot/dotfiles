@@ -17,8 +17,6 @@ brew "sqlite"
 brew "xz"
 # Official Amazon AWS command-line interface
 brew "awscli"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Powerful, clean, object-oriented scripting language
@@ -41,6 +39,8 @@ brew "docker-clean"
 brew "docker-compose"
 # Select default apps for documents and URL schemes on macOS
 brew "duti"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -126,12 +126,10 @@ brew "steipete/tap/remindctl"
 brew "yakitrak/yakitrak/notesmd-cli", trusted: true
 # Android SDK component
 cask "android-platform-tools"
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
 # Test localhost and staging websites
 cask "browserstacklocal"
-# OpenAI's official ChatGPT desktop app
-cask "chatgpt"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Brings the power of Copilot coding agent directly to your terminal
@@ -140,6 +138,7 @@ cask "copilot-cli"
 cask "figma"
 # Web browser
 cask "firefox"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
 # Git client
 cask "fork"
@@ -171,8 +170,6 @@ cask "obsidian"
 cask "onedrive"
 # Finder Toolbar app to open the current directory in Terminal or Editor
 cask "openinterminal"
-# Android file transfer
-cask "openmtp"
 # Replacement for Docker Desktop
 cask "orbstack"
 cask "nicoverbruggen/cask/phpmon"
@@ -188,10 +185,10 @@ cask "sequel-ace"
 cask "shottr"
 # Graphical client for Git version control
 cask "sourcetree"
+# Menu bar manager
+cask "thaw"
 # Virtual machines UI using QEMU
 cask "utm"
-# Open-source code editor
-cask "visual-studio-code"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 # Menu bar app for USB-C cable diagnostics
