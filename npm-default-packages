@@ -3,6 +3,7 @@
 @colbymchenry/codegraph
 @fission-ai/openspec
 @playwright/cli@latest
+wrangler
 eslint
 turbo
 corepack

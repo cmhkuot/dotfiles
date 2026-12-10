@@ -14,9 +14,6 @@ display_time = true
 # Do not set terminal title
 set_title = false
 
-# Do not self-update Topgrade
-no_self_update = true
-
 # Disable steps that are unnecessary or managed separately
 disable = [
   "pyenv",
